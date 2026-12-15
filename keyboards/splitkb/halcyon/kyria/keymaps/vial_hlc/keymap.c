@@ -473,7 +473,7 @@ static void capture_output(uint16_t keycode, keyrecord_t *record) {
 
 static const char *const layer_names[] = {"BASE", "SYM", "NAV", "SELECT", "FUNCTION", "LOL", "GAME"};
 
-static const uint8_t layer_hues[] = {145, 20, 85, 0, 195, 40, 120, 225};
+static const uint8_t layer_hues[] = {145, 20, 85, 0, 195, 40, 120};
 
 static void clear_line(uint16_t y, uint16_t height) {
     qp_rect(lcd_surface, 0, y, LCD_WIDTH - 1, y + height, HSV_BLACK, true);
