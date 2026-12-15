@@ -605,12 +605,52 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record, u
     }
 }
 
+static void stop_sticky_tab(void) {
+    if (is_sticky_tab_active) {
+        unregister_code(tab_modifier);
+        is_sticky_tab_active = false;
+    }
+}
+
+static bool process_backspace(uint16_t keycode, keyrecord_t *record) {
+    static bool replaced = false;
+
+    if (IS_QK_LAYER_TAP(keycode) && record->tap.count == 0) {
+        return true;
+    }
+    if (!record->event.pressed) {
+        const bool was_replaced = replaced;
+        replaced                = false;
+        return !was_replaced;
+    }
+
+    stop_sticky_tab();
+    const uint8_t mods = get_mods();
+    if (mods & MOD_MASK_SHIFT) {
+        del_mods(MOD_MASK_SHIFT);
+        tap_code(KC_DEL);
+    } else if ((mods & MOD_MASK_GUI) && current_os == OS_MACOS) {
+        del_mods(MOD_MASK_GUI);
+        tap_code16(LALT(KC_BSPC));
+    } else {
+        return true;
+    }
+    set_mods(mods);
+    send_keyboard_report();
+    replaced = true;
+    return false;
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     static uint16_t my_hash_timer;
 #ifdef HLC_TFT_DISPLAY
     capture_output(keycode, record);
 #endif
     switch (keycode) {
+        case KC_BSPC:
+        case LT(_SYM, KC_BSPC):
+            return process_backspace(keycode, record);
+
         case STAB_NEXT:
             if (record->event.pressed) {
                 if (!is_sticky_tab_active) {
@@ -784,9 +824,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
         default:
             // Any other key pressed → stop sticky tab
-            if (is_sticky_tab_active && record->event.pressed) {
-                unregister_code(tab_modifier);
-                is_sticky_tab_active = false;
+            if (record->event.pressed) {
+                stop_sticky_tab();
             }
             return true;
     }
@@ -905,7 +944,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     REPLACE  , KC_Q ,  KC_W   ,  KC_F   ,   KC_P ,   KC_B ,                                                                                           KC_J  ,   KC_L ,   KC_U ,   KC_Y ,KC_MINS, KC_DEL,
      FIND   , KC_A ,  LALT_T(KC_R)   ,  CTL_T(KC_S)   ,   LSFT_T(KC_T) ,   KC_G ,                                               KC_M  ,   SFT_T(KC_N) ,   CTL_T(KC_E) ,   LALT_T(KC_I) ,  KC_O , KC_MINS,
      OS_SWAP , KC_Z ,  KC_X   ,  KC_C   ,   KC_D ,   KC_V , CW_TOGG, KC_CAPS,                                                 FKEYS  ,     KC_RBRC, KC_K  ,   KC_H , DOT_DASH, KC_DOT ,KC_SLSH, CTL_QUOT,
-                          TO(_GAME) , LT(_FUNCTION, KC_ESCAPE), LT(_SELECT, KC_SPACE) , LT(_NAV, KC_TAB),  STAB_NEXT           ,KC_RALT , LT(_SELECT, KC_ENT)    , LT(_SYM, KC_BSPC), KC_RGUI, TO(_LOL)
+                          TO(_GAME) , LT(_FUNCTION, KC_ESCAPE), LT(_SELECT, KC_SPACE) , LT(_NAV, KC_TAB),  STAB_NEXT           ,OSM(MOD_LSFT) , LT(_SELECT, KC_ENT)    , LT(_SYM, KC_BSPC), KC_RGUI, TO(_LOL)
     ), 
 
 
