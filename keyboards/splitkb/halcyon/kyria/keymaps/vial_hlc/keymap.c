@@ -57,8 +57,8 @@ static uint16_t go_next_error      = LALT(KC_F8);
 static uint16_t go_prev_error      = LALT(S(KC_F8));
 static uint16_t screenshot_key     = RGUI(S(KC_S));
 
-static uint16_t find_key       = C(KC_F);
-static uint16_t replace_key    = C(KC_H);
+static uint16_t find_key    = C(KC_F);
+static uint16_t replace_key = C(KC_H);
 
 static uint16_t end_line_key   = KC_END;
 static uint16_t start_line_key = KC_HOME;
@@ -301,10 +301,8 @@ typedef struct {
 } key_label_t;
 
 static const key_label_t key_labels[] = {
-    {KC_ENT, "Ent"},     {KC_ESC, "Esc"},      {KC_BSPC, "Bksp"},   {KC_TAB, "Tab"},      {KC_SPC, "Spc"},      {KC_MINS, "-"},       {KC_EQL, "="},        {KC_LBRC, "["},      {KC_RBRC, "]"},     {KC_BSLS, "\\"},    {KC_NUBS, "\\"},   {KC_SCLN, ";"},    {KC_QUOT, "'"},      {KC_GRV, "`"},      {KC_COMM, ","},    {KC_DOT, "."},     {KC_SLSH, "/"},
-    {KC_CAPS, "Caps"},   {KC_DEL, "Del"},      {KC_INS, "Ins"},     {KC_HOME, "Home"},    {KC_END, "End"},      {KC_PGUP, "PgUp"},    {KC_PGDN, "PgDn"},    {KC_RGHT, "Right"},  {KC_LEFT, "Left"},  {KC_DOWN, "Down"},  {KC_UP, "Up"},     {KC_APP, "Menu"},  {KC_PSCR, "PrtSc"},  {KC_SCRL, "ScrLk"}, {KC_PAUS, "Pause"},
-    {KC_MUTE, "Mute"},   {KC_VOLU, "Vol+"},   {KC_VOLD, "Vol-"},   {KC_MPRV, "Prev"},    {KC_MPLY, "Play"},    {KC_MNXT, "Next"},    {KC_PPLS, "+"},       {KC_PAST, "*"},      {MS_BTN1, "LClick"}, {MS_BTN2, "RClick"}, {MS_BTN3, "MClick"}, {MS_UP, "Mouse"}, {MS_DOWN, "Mouse"}, {MS_LEFT, "Mouse"}, {MS_RGHT, "Mouse"}, {MS_WHLU, "WhlUp"}, {MS_WHLD, "WhlDn"},
-    {CW_TOGG, "CapsWd"}, {KC_EXLM, "!"},       {KC_AT, "@"},        {KC_HASH, "#"},       {KC_DLR, "$"},        {KC_PERC, "%"},       {KC_CIRC, "^"},       {KC_AMPR, "&"},      {KC_LPRN, "("},     {KC_RPRN, ")"},     {KC_UNDS, "_"},    {KC_LCBR, "{"},    {KC_RCBR, "}"},      {KC_PIPE, "|"},     {KC_COLN, ":"},    {KC_DQUO, "\""},   {KC_LABK, "<"},      {KC_RABK, ">"},     {KC_QUES, "?"},    {KC_TILD, "~"},
+    {KC_ENT, "Ent"},   {KC_ESC, "Esc"},   {KC_BSPC, "Bksp"}, {KC_TAB, "Tab"}, {KC_SPC, "Spc"}, {KC_MINS, "-"},      {KC_EQL, "="},       {KC_LBRC, "["},      {KC_RBRC, "]"},   {KC_BSLS, "\\"},    {KC_NUBS, "\\"},    {KC_SCLN, ";"},     {KC_QUOT, "'"},     {KC_GRV, "`"},      {KC_COMM, ","},      {KC_DOT, "."},  {KC_SLSH, "/"}, {KC_CAPS, "Caps"}, {KC_DEL, "Del"}, {KC_INS, "Ins"}, {KC_HOME, "Home"}, {KC_END, "End"}, {KC_PGUP, "PgUp"}, {KC_PGDN, "PgDn"}, {KC_RGHT, "Right"}, {KC_LEFT, "Left"}, {KC_DOWN, "Down"}, {KC_UP, "Up"},  {KC_APP, "Menu"}, {KC_PSCR, "PrtSc"}, {KC_SCRL, "ScrLk"}, {KC_PAUS, "Pause"}, {KC_MUTE, "Mute"}, {KC_VOLU, "Vol+"}, {KC_VOLD, "Vol-"},
+    {KC_MPRV, "Prev"}, {KC_MPLY, "Play"}, {KC_MNXT, "Next"}, {KC_PPLS, "+"},  {KC_PAST, "*"},  {MS_BTN1, "LClick"}, {MS_BTN2, "RClick"}, {MS_BTN3, "MClick"}, {MS_UP, "Mouse"}, {MS_DOWN, "Mouse"}, {MS_LEFT, "Mouse"}, {MS_RGHT, "Mouse"}, {MS_WHLU, "WhlUp"}, {MS_WHLD, "WhlDn"}, {CW_TOGG, "CapsWd"}, {KC_EXLM, "!"}, {KC_AT, "@"},   {KC_HASH, "#"},    {KC_DLR, "$"},   {KC_PERC, "%"},  {KC_CIRC, "^"},    {KC_AMPR, "&"},  {KC_LPRN, "("},    {KC_RPRN, ")"},    {KC_UNDS, "_"},     {KC_LCBR, "{"},    {KC_RCBR, "}"},    {KC_PIPE, "|"}, {KC_COLN, ":"},   {KC_DQUO, "\""},    {KC_LABK, "<"},     {KC_RABK, ">"},     {KC_QUES, "?"},    {KC_TILD, "~"},
 };
 
 #    define OUTPUT_IGNORE 0xFFFF
@@ -482,10 +480,10 @@ static void clear_line(uint16_t y, uint16_t height) {
 }
 
 static void draw_layer_name(uint8_t layer) {
-    const char                  *name = layer_names[layer];
-    const painter_font_handle_t  face = qp_textwidth(font_layer_big, name) <= LCD_WIDTH - 10 ? font_layer_big : font_layer;
-    const uint16_t               y    = layer_y + font_layer_big->line_height - face->line_height;
-    uint16_t                     x    = 5;
+    const char                 *name = layer_names[layer];
+    const painter_font_handle_t face = qp_textwidth(font_layer_big, name) <= LCD_WIDTH - 10 ? font_layer_big : font_layer;
+    const uint16_t              y    = layer_y + font_layer_big->line_height - face->line_height;
+    uint16_t                    x    = 5;
 
     clear_line(layer_y, font_layer_big->line_height);
     for (size_t i = 0; name[i] != '\0'; i++) {
@@ -581,13 +579,13 @@ static uint16_t sticky_tab_timer     = 0;
 
 #define STICKY_TAB_TIMEOUT 1000 // 1 second timeout
 
-bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case LSFT_T(KC_T):
         case SFT_T(KC_N):
-            return true;
+            return 150;
         default:
-            return false;
+            return TAPPING_TERM;
     }
 }
 
